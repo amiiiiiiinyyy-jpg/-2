@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>از یک دعوای خیابانی تا ابدیت — بوم زنده کتاب «از من تا خدا» (هفتم)</title>
+
+  <!-- Google Fonts: Vazirmatn (UI/Headings) & Amiri (Quran/Hadith) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6EF',
+            creamDark: '#F2EAE0',
+            navy: '#13294B',
+            navyDeep: '#0D1E3A',
+            terracotta: '#C85A32',
+            teal: '#1D6F63',
+            gold: '#C89B3C',
+            goldLight: '#F3D18A',
+          },
+          fontFamily: {
+            sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+            quran: ['Amiri', 'Vazirmatn', 'serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --cream: #FAF6EF;
+      --navy: #13294B;
+      --navy-deep: #0D1E3A;
+      --terracotta: #C85A32;
+      --teal: #1D6F63;
+      --gold: #C89B3C;
+      --gold-light: #F3D18A;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      background-color: #091426;
+      color: #13294B;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle Architectural Blueprint Grid */
+    .blueprint-light {
+      background-color: #FAF6EF;
+      background-image:
+        linear-gradient(to right, rgba(19, 41, 75, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(19, 41, 75, 0.045) 1px, transparent 1px),
+        radial-gradient(circle at 12% 15%, rgba(200, 155, 60, 0.08), transparent 40%);
+      background-size: 32px 32px, 32px 32px, 100% 100%;
+    }
+
+    .blueprint-dark {
+      background-color: #0D1E3A;
+      background-image:
+        linear-gradient(to right, rgba(243, 209, 138, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 209, 138, 0.055) 1px, transparent 1px),
+        radial-gradient(circle at 85% 20%, rgba(200, 155, 60, 0.14), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(29, 111, 99, 0.16), transparent 45%);
+      background-size: 36px 36px, 36px 36px, 100% 100%, 100% 100%;
+    }
+
+    .font-quran {
+      font-family: 'Amiri', 'Vazirmatn', serif;
+    }
+
+    /* Presentation Stage */
+    #stage-viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-bottom: 64px; /* Space for floating dock */
+      overflow: hidden;
+    }
+
+    #deck-scaler {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(243, 209, 138, 0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      background: #FAF6EF;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .slide.active {
+      display: flex;
+      animation: slideFadeIn 0.28s ease-out;
+    }
+
+    @keyframes slideFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile Fallback for small portrait screens */
+    @media (max-width: 767px) and (orientation: portrait) {
+      html, body {
+        overflow-y: auto;
+        height: auto;
+      }
+      #stage-viewport {
+        position: relative;
+        inset: auto;
+        padding: 12px 10px 96px 10px;
+        min-height: 100vh;
+        align-items: flex-start;
+      }
+      #deck-scaler {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        border-radius: 16px;
+      }
+      .slide {
+        position: relative;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 540px;
+      }
+      .slide-body-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .stations-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+
+    /* Custom Scrollbar for Drawers */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(19, 41, 75, 0.06);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(200, 155, 60, 0.5);
+      border-radius: 999px;
+    }
+
+    /* Interactive Row Highlight on Slide 14 */
+    .blueprint-row {
+      transition: all 0.22s ease;
+      cursor: pointer;
+    }
+    .blueprint-row:hover {
+      transform: translateX(-4px);
+    }
+    .blueprint-row.selected-row {
+      box-shadow: 0 0 0 2px #F3D18A, 0 10px 28px rgba(0, 0, 0, 0.35);
+      transform: translateX(-6px);
+    }
+
+    /* Print / PDF 16:9 Landscape Export */
+    @media print {
+      @page {
+        size: 1280px 720px landscape;
+        margin: 0;
+      }
+      html, body {
+        width: 1280px !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #stage-viewport {
+        position: static !important;
+        display: block !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      #deck-scaler {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        width: 1280px !important;
+        height: 720px !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        overflow: hidden !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+      /* Automatically reveal Slide 13 answer in print mode */
+      #slide13-answer {
+        display: grid !important;
+        opacity: 1 !important;
+      }
+      #slide13-placeholder {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== PRESENTATION STAGE ==================== -->
+  <div id="stage-viewport">
+    <div id="deck-scaler">
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 1: DARK NAVY HERO COVER -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-dark text-white active" data-slide="1" data-stage="-1">
+        <!-- Decorative Islamic Geometric Arch Accent (SVG) -->
+        <svg class="absolute left-0 top-0 h-full w-auto opacity-15 pointer-events-none" viewBox="0 0 420 720" fill="none">
+          <path d="M420 0H180C120 120 40 220 40 360C40 500 120 600 180 720H420V0Z" stroke="#F3D18A" stroke-width="1.5"/>
+          <path d="M420 60H220C165 160 95 245 95 360C95 475 165 560 220 660H420V60Z" stroke="#C89B3C" stroke-width="1" stroke-dasharray="6 6"/>
+          <circle cx="210" cy="360" r="110" stroke="#F3D18A" stroke-width="1" stroke-dasharray="4 8"/>
+        </svg>
+
+        <div class="relative z-10 flex flex-col justify-between h-full px-16 py-12">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-3 h-3 rounded-full bg-goldLight inline-block"></span>
+              <span class="text-sm md:text-base font-medium text-goldLight/95 tracking-wide">
+                کارگاه تبیین مبانی، اصول و روش‌های کتاب نونگاشت «از من تا خدا» (متوسطه اول)
+              </span>
+            </div>
+            <div class="px-4 py-1.5 rounded-full bg-white/10 border border-goldLight/35 text-xs md:text-sm font-semibold text-goldLight">
+              نمونه اجرایی یک پودمان ۹۰ دقیقه‌ای • قالب «معماریِ مکاشفه‌ایِ معکوس روی بومِ زنده»
+            </div>
+          </div>
+
+          <!-- Center Hero -->
+          <div class="my-auto max-w-4xl">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-lg bg-terracotta/25 border border-terracotta/50 text-goldLight text-sm font-bold mb-5">
+              <span>پودمان نمونه پایه هفتم</span>
+              <span class="opacity-50">|</span>
+              <span>روایت عمودی پشت‌صحنه کتاب</span>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-black leading-tight tracking-tight mb-5">
+              از یک دعوای خیابانی تا
+              <span class="text-goldLight relative inline-block">
+                ابدیت
+                <svg class="absolute -bottom-2 right-0 w-full h-3" viewBox="0 0 200 12" fill="none">
+                  <path d="M2 9C55 2 145 2 198 9" stroke="#C89B3C" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+              </span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-200/90 font-normal leading-relaxed max-w-3xl">
+              اتصال عمودی یک زنجیره کامل از پشت‌صحنه کتاب نونگاشت، بدون سخنرانی خطی و تئوری‌محور
+            </p>
+          </div>
+
+          <!-- Visual 3-Node Chain Strip -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-6 border-t border-white/15">
+            <!-- Node 1 -->
+            <div class="relative bg-white/8 backdrop-blur-sm border border-goldLight/30 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-gold/25 border border-goldLight/50 text-goldLight flex items-center justify-center font-black text-lg shrink-0">
+                ۱
+              </div>
+              <div>
+                <div class="text-xs font-bold text-goldLight uppercase tracking-wider mb-1">مبنا (ریشه)</div>
+                <div class="text-lg font-extrabold text-white">اضطرار بشر به دین</div>
+              </div>
+            </div>
+            <!-- Node 2 -->
+            <div class="relative bg-white/8 backdrop-blur-sm border border-teal/50 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-teal/35 border border-teal text-emerald-200 flex items-center justify-center font-black text-lg shrink-0">
+                ۲
+              </div>
+              <div>
+                <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">اصل (جهت)</div>
+                <div class="text-lg font-extrabold text-white">دین، سبک زندگی است</div>
+              </div>
+            </div>
+            <!-- Node 3 -->
+            <div class="relative bg-white/8 backdrop-blur-sm border border-terracotta/50 rounded-2xl p-5 flex items-start gap-4">
+              <div class="w-11 h-11 rounded-xl bg-terracotta/35 border border-terracotta text-orange-200 flex items-center justify-center font-black text-lg shrink-0">
+                ۳
+              </div>
+              <div>
+                <div class="text-xs font-bold text-orange-300 uppercase tracking-wider mb-1">روش (اجرا)</div>
+                <div class="text-base font-extrabold text-white leading-snug">پرهیز از توجیه علمی + پیوند با زیست روزمره</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 2: بومِ زنده در حالت قفل — شروع معکوس -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="2" data-stage="0">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <!-- Header -->
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/8 text-navy text-xs font-bold mb-2">
+                <span>بومِ زنده در حالت قفل • شروع معکوس</span>
+                <span class="text-terracotta">• دقیقه ۰ تا ۵</span>
+              </div>
+              <h2 class="text-3xl md:text-4xl font-black text-navy">
+                این جلسه برعکسِ کلاس‌های همیشگی شروع می‌شود!
+              </h2>
+              <p class="text-lg text-slate-600 mt-1.5 font-medium">
+                به جای تعریفِ «مبنا»، از دو معمای واقعی در کتاب و کلاس شروع می‌کنیم تا سه قفلِ پشت‌صحنه را با هم باز کنیم.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4 Architectural Chamber Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-5 my-auto slide-body-grid">
+            <!-- Chamber 1 (Unlocked) -->
+            <div class="bg-white rounded-2xl border-2 border-terracotta shadow-lg p-6 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 left-0 h-1.5 bg-terracotta"></div>
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-extrabold">🔓 باز • نقطه شروع</span>
+                  <span class="text-2xl font-black text-terracotta/30">۰۱</span>
+                </div>
+                <h3 class="text-xl font-black text-navy mb-2.5 leading-snug">صحنه واقعی و شاهد کتاب</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  نقطه شروع ما: دو معما از دل کتاب هفتم و کلاس عصر هوش مصنوعی
+                </p>
+              </div>
+              <div class="mt-6 pt-3 border-t border-slate-100 text-xs font-bold text-terracotta flex items-center gap-1.5">
+                <span>هم‌اکنون در حال ورود</span>
+                <span>←</span>
+              </div>
+            </div>
+
+            <!-- Chamber 2 (Locked) -->
+            <div class="bg-slate-100/80 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-extrabold">🔒 قفل اول</span>
+                  <span class="text-2xl font-black text-slate-300">۰۲</span>
+                </div>
+                <h3 class="text-xl font-black text-slate-700 mb-2.5 leading-snug">ریشه جهان‌بینی (مبنا)</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                  کدام باور زیربنایی کل ساختار کتاب را دگرگون کرد؟
+                </p>
+              </div>
+              <div class="mt-6 pt-3 border-t border-slate-200/80 text-xs font-semibold text-slate-400">
+                بازگشایی پس از کالبدشکافی شاهدها
+              </div>
+            </div>
+
+            <!-- Chamber 3 (Locked) -->
+            <div class="bg-slate-100/80 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-extrabold">🔒 قفل دوم</span>
+                  <span class="text-2xl font-black text-slate-300">۰۳</span>
+                </div>
+                <h3 class="text-xl font-black text-slate-700 mb-2.5 leading-snug">جهت‌گیری کتاب (اصل)</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                  آن ریشه چه قاعده‌ای برای دایره دین در زندگی می‌سازد؟
+                </p>
+              </div>
+              <div class="mt-6 pt-3 border-t border-slate-200/80 text-xs font-semibold text-slate-400">
+                بازگشایی پس از تکمیل مبنا
+              </div>
+            </div>
+
+            <!-- Chamber 4 (Locked) -->
+            <div class="bg-slate-100/80 rounded-2xl border-2 border-dashed border-slate-300 p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-extrabold">🔒 قفل سوم</span>
+                  <span class="text-2xl font-black text-slate-300">۰۴</span>
+                </div>
+                <h3 class="text-xl font-black text-slate-700 mb-2.5 leading-snug">معماری اجرا (روش)</h3>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                  خط قرمز کلاس چیست و حکم الهی چطور به زیست نوجوان وصل می‌شود؟
+                </p>
+              </div>
+              <div class="mt-6 pt-3 border-t border-slate-200/80 text-xs font-semibold text-slate-400">
+                بازگشایی پس از گشایش اصل
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Architecture Cue -->
+          <div class="bg-navy text-white rounded-xl px-6 py-3.5 flex items-center justify-between">
+            <div class="flex items-center gap-3 text-sm md:text-base font-medium">
+              <span class="text-goldLight text-lg">✦</span>
+              <span>تا پایان این ۹۰ دقیقه، هر سه قفلِ این بوم یکی‌یکی با کشفِ خودِ شما باز می‌شود.</span>
+            </div>
+            <span class="text-xs text-goldLight/80 font-bold hidden md:inline">مسیر مکاشفه معکوس</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 3: پرده ۱: قلابِ چالش — دو معمای یک زنگ دینی -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="3" data-stage="1">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-extrabold mb-2">
+              <span>پرده ۱: قلابِ چالش</span>
+              <span>• دقیقه ۵ تا ۱۰</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              دو صحنه واقعی که ظاهرشان بی‌ربط است، اما <span class="text-terracotta">یک ریشه</span> دارند
+            </h2>
+          </div>
+
+          <!-- Two Contrasting Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7 my-auto slide-body-grid">
+            <!-- Card 1: Navy -->
+            <div class="bg-navy text-white rounded-3xl p-8 shadow-xl relative overflow-hidden flex flex-col justify-between">
+              <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-gold/10"></div>
+              <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/20 border border-goldLight/40 text-goldLight text-xs font-bold mb-5">
+                  <span>معمای اول • از دل کتاب هفتم</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-black leading-snug mb-5 text-goldLight">
+                  حاج آقا محمدی، وسطِ اورژانس و دعوای پارکینگ چه کار می‌کند؟!
+                </h3>
+                <p class="text-base md:text-lg text-slate-200 leading-relaxed">
+                  در کتاب جدید، روحانی داستان به جای ماندن در مسجد، مدام در اورژانس، مغازه مش‌رجب، نجات بچه‌گربه، خشونت خانگی و فضای مجازی جنگ پیدایش می‌شود!
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/15 text-base font-bold text-white flex items-center gap-2">
+                <span class="text-goldLight text-xl">؟</span>
+                <span>چرا کتاب دینی دیگر شبیه یک «رساله خلاصه‌شده» نیست؟</span>
+              </div>
+            </div>
+
+            <!-- Card 2: Terracotta -->
+            <div class="bg-terracotta text-white rounded-3xl p-8 shadow-xl relative overflow-hidden flex flex-col justify-between">
+              <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-white/10"></div>
+              <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/20 border border-white/35 text-white text-xs font-bold mb-5">
+                  <span>معمای دوم • از کلاس عصر هوش مصنوعی</span>
+                </div>
+                <h3 class="text-2xl md:text-3xl font-black leading-snug mb-5">
+                  «استاد! هوش مصنوعی ۳ مقاله دانشگاهی دقیقاً برعکسِ حرفِ شما آورد!»
+                </h3>
+                <p class="text-base md:text-lg text-orange-50 leading-relaxed">
+                  شما برای قانع کردن نوجوان درباره یک حکم شرعی به یک تحقیق علمی استناد می‌کنید؛ دو دقیقه بعد او با یک سرچ ساده در AI، مقاله معتبر مقابل را وسط کلاس می‌خواند!
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/20 text-base font-bold text-white flex items-center gap-2">
+                <span class="text-goldLight text-xl">؟</span>
+                <span>کجای زمینِ بازی را از اول اشتباه چیده‌ایم؟</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center text-sm font-bold text-slate-500">
+            پیش از پاسخ دادن، بیایید واکنش واقعی خودمان در کلاس را بسنجیم...
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 4: پرده ۱: کنش آمفی‌تئاتری — رأی‌گیری زنده (DARK) -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-dark text-white" data-slide="4" data-stage="1">
+        <div class="live-canvas-bar dark-mode"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 border border-goldLight/40 text-goldLight text-xs font-bold mb-2">
+                <span>پرده ۱: کنش آمفی‌تئاتری • رأی‌گیری زنده</span>
+                <span>• دقیقه ۸ تا ۱۰</span>
+              </div>
+              <h2 class="text-2xl md:text-3xl font-black leading-snug max-w-4xl">
+                اگر فردا دانش‌آموز مقاله علمیِ ضد یک حکم دینی را وسط کلاس آورد، واکنش واقعی شما کدام است؟
+              </h2>
+            </div>
+            <div class="flex items-center gap-3 shrink-0 no-print">
+              <div class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-sm font-bold">
+                مجموع آرا: <span id="vote-total" class="text-goldLight text-lg mx-1">۰</span>
+              </div>
+              <button onclick="resetVotes()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-terracotta/80 border border-white/20 text-xs font-bold transition">
+                بازنشانی
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Interactive Vote Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-auto slide-body-grid">
+            <!-- Option A -->
+            <div class="bg-white/8 backdrop-blur-sm border border-white/15 rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-xl bg-terracotta text-white font-black text-xl flex items-center justify-center">الف</span>
+                  <span id="vote-pct-0" class="text-2xl font-black text-goldLight">۰٪</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-white mb-2.5">پاسخ در همان زمین علمی</h3>
+                <p class="text-sm md:text-base text-slate-200/90 leading-relaxed">
+                  دنبال مقالات علمی جدیدتر و محکم‌تر می‌گردم تا ثابت کنم علم هم حق را به دین می‌دهد.
+                </p>
+              </div>
+              <div class="mt-6">
+                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden mb-3">
+                  <div id="vote-bar-0" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-slate-300 font-semibold">تعداد دست‌ها: <strong id="vote-count-0" class="text-white">۰</strong></span>
+                  <button onclick="addVote(0)" class="no-print px-4 py-1.5 rounded-lg bg-terracotta hover:bg-orange-600 text-white font-extrabold text-sm shadow transition active:scale-95">
+                    +۱ رأی
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option B -->
+            <div class="bg-white/8 backdrop-blur-sm border border-white/15 rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-xl bg-gold text-navyDeep font-black text-xl flex items-center justify-center">ب</span>
+                  <span id="vote-pct-1" class="text-2xl font-black text-goldLight">۰٪</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-white mb-2.5">زیر سؤال بردن منبع مقاله</h3>
+                <p class="text-sm md:text-base text-slate-200/90 leading-relaxed">
+                  توضیح می‌دهم این تحقیقات غربی جهت‌دار هستند و نباید به هوش مصنوعی اعتماد کرد.
+                </p>
+              </div>
+              <div class="mt-6">
+                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden mb-3">
+                  <div id="vote-bar-1" class="h-full bg-gold rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-slate-300 font-semibold">تعداد دست‌ها: <strong id="vote-count-1" class="text-white">۰</strong></span>
+                  <button onclick="addVote(1)" class="no-print px-4 py-1.5 rounded-lg bg-gold hover:bg-amber-500 text-navyDeep font-extrabold text-sm shadow transition active:scale-95">
+                    +۱ رأی
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Option C -->
+            <div class="bg-white/8 backdrop-blur-sm border border-white/15 rounded-2xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="w-11 h-11 rounded-xl bg-teal text-white font-black text-xl flex items-center justify-center">ج</span>
+                  <span id="vote-pct-2" class="text-2xl font-black text-goldLight">۰٪</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-white mb-2.5">تغییر کامل زمینِ بازی</h3>
+                <p class="text-sm md:text-base text-slate-200/90 leading-relaxed">
+                  اصلاً از اول حقانیت حکم خدا را به تأیید آزمایشگاه گره نمی‌زنم؛ بحث را به مرجعیت علم مطلق خالق می‌برم.
+                </p>
+              </div>
+              <div class="mt-6">
+                <div class="w-full h-3 bg-white/10 rounded-full overflow-hidden mb-3">
+                  <div id="vote-bar-2" class="h-full bg-teal rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm text-slate-300 font-semibold">تعداد دست‌ها: <strong id="vote-count-2" class="text-white">۰</strong></span>
+                  <button onclick="addVote(2)" class="no-print px-4 py-1.5 rounded-lg bg-teal hover:bg-emerald-700 text-white font-extrabold text-sm shadow transition active:scale-95">
+                    +۱ رأی
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/6 border border-goldLight/25 rounded-xl px-5 py-3 text-center text-sm text-goldLight font-medium">
+            فعلاً هیچ گزینه‌ای را رد یا تأیید نمی‌کنیم! نتیجه این رأی‌گیری را در پرده روش دوباره می‌بینیم.
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 5: پرده ۲: شاهد اول کتاب — ۱۱ ایستگاه حاج آقا محمدی -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="5" data-stage="2">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-12 py-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-navy/8 text-navy text-xs font-extrabold mb-1.5">
+                <span>پرده ۲: شاهد اول کتاب</span>
+                <span class="text-terracotta">• دقیقه ۱۰ تا ۱۵</span>
+              </div>
+              <h2 class="text-2xl md:text-3xl font-black text-navy">
+                کالبدشکافی شاهد اول: <span class="text-terracotta">۱۱ ایستگاه حضور حاج آقا محمدی</span> در کتاب هفتم
+              </h2>
+            </div>
+            <div class="flex items-center gap-4 text-xs font-bold shrink-0">
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-navy inline-block"></span> فضای مسجد/مناسک</span>
+              <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-terracotta inline-block"></span> متن زندگی روزمره</span>
+            </div>
+          </div>
+
+          <!-- 11-Card Grid (4x3 with 11 cards + summary chip) -->
+          <div class="grid grid-cols-4 gap-3 my-auto stations-grid">
+            <!-- 1 (Mosque) -->
+            <div class="bg-white border-r-4 border-navy rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
+                <span>ایستگاه ۰۱</span><span class="text-navy bg-navy/8 px-2 py-0.5 rounded">ص ۲۳</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">مسجد و آداب قرآن</div>
+            </div>
+            <!-- 2 (Mosque) -->
+            <div class="bg-white border-r-4 border-navy rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-1">
+                <span>ایستگاه ۰۲</span><span class="text-navy bg-navy/8 px-2 py-0.5 rounded">ص ۳۷</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">بین دو نماز و رفع وسواس طهارت</div>
+            </div>
+            <!-- 3 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۳</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۴۸</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">نظافت کتابخانه و بلوغ و تقلید</div>
+            </div>
+            <!-- 4 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۴</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۶۰</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">اورژانس و باندپیچی دست بریده حامد</div>
+            </div>
+            <!-- 5 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۵</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۷۴</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">کف خیابان و حل دعوای پارک خودرو</div>
+            </div>
+            <!-- 6 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۶</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۸۸</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">مدیریت اخلاقی عذرخواهی و بدگمانی آقا سیروس</div>
+            </div>
+            <!-- 7 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۷</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۱۰۳</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">کوچه و نجات بچه‌گربه / حق حیوان</div>
+            </div>
+            <!-- 8 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۸</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۱۱۷</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">مغازه مش‌رجب و کم‌فروشی ۵۰۰ تومانی</div>
+            </div>
+            <!-- 9 (Everyday) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۰۹</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۱۳۰</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">منزل عباس‌آقا و حل خشونت خانگی</div>
+            </div>
+            <!-- 10 (Everyday/School) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۱۰</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۱۴۴</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">نمازخانه مدرسه دخترانه و نامه احکام نگاه</div>
+            </div>
+            <!-- 11 (Everyday/Crisis) -->
+            <div class="bg-white border-r-4 border-terracotta rounded-xl p-3 shadow-sm col-span-2">
+              <div class="flex items-center justify-between text-xs font-bold text-terracotta mb-1">
+                <span>ایستگاه ۱۱ • اوج حضور میدانی</span><span class="text-terracotta bg-terracotta/10 px-2 py-0.5 rounded">ص ۱۵۷–۱۵۸</span>
+              </div>
+              <div class="text-sm font-extrabold text-navy">حضور با پای مجروح پس از موشک‌باران و حکم عدم انتشار فیلم پدافند</div>
+            </div>
+          </div>
+
+          <!-- Interactive Think-Pair-Share Bar with 2:00 Timer -->
+          <div class="bg-navy text-white rounded-2xl px-6 py-3.5 flex flex-wrap items-center justify-between gap-4 shadow-lg">
+            <div class="flex items-center gap-3">
+              <span class="px-2.5 py-1 rounded-lg bg-gold text-navyDeep font-black text-xs">گفت‌وگوی دونفره</span>
+              <span class="text-sm md:text-base font-bold">
+                ۲ دقیقه با همکار کناری: مؤلف چه باوری درباره دین داشته که این ۱۱ صحنه را کنار هم چیده؟
+              </span>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span id="timer-s5-display" class="font-mono text-2xl font-black text-goldLight bg-white/10 px-3.5 py-1 rounded-lg">۰۲:۰۰</span>
+              <button onclick="toggleTimer('s5')" id="timer-s5-btn" class="no-print px-3.5 py-1.5 rounded-lg bg-teal hover:bg-emerald-700 text-white text-xs font-extrabold transition">شروع</button>
+              <button onclick="resetTimer('s5')" class="no-print px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition">بازنشانی</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 6: پرده ۲: شاهد دوم کتاب — آزمایش ۵ نظر متضاد -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="6" data-stage="2">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy/8 text-navy text-xs font-extrabold mb-2">
+              <span>پرده ۲: شاهد دوم کتاب</span>
+              <span class="text-terracotta">• دقیقه ۱۵ تا ۲۰</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              کالبدشکافی شاهد دوم: <span class="text-terracotta">آزمایش ۵ نظر متضاد</span> در یک کلاس!
+            </h2>
+          </div>
+
+          <!-- 2 Columns -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7 my-auto slide-body-grid">
+            <!-- Right Column (7 cols) -->
+            <div class="md:col-span-7 flex flex-col gap-4">
+              <!-- Diagram Card -->
+              <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-sm font-black text-navy">درس دهم کتاب هفتم (ص ۱۳۷–۱۳۸)</span>
+                  <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-terracotta/12 text-terracotta">آزمایش کلاسی</span>
+                </div>
+                <div class="bg-creamDark rounded-xl p-4 text-center border border-gold/30 mb-4">
+                  <div class="text-sm font-bold text-slate-600">یک کلاس هم‌سن و هم‌شهری • یک سؤال واحد:</div>
+                  <div class="text-lg font-black text-navy mt-1">«حد پوشش زن در جامعه چقدر باید باشد؟»</div>
+                </div>
+                <div class="flex items-center justify-center gap-2 mb-3 text-terracotta font-black text-sm">
+                  <span>▼ خروجی کلاس: ۵ نظر کاملاً متضاد! ▼</span>
+                </div>
+                <div class="grid grid-cols-5 gap-2 text-center">
+                  <div class="bg-navy/6 rounded-lg py-2 px-1 text-xs font-bold text-navy">نظر ۱<br/><span class="text-slate-500 font-normal">سلیقه شخصی</span></div>
+                  <div class="bg-navy/6 rounded-lg py-2 px-1 text-xs font-bold text-navy">نظر ۲<br/><span class="text-slate-500 font-normal">عرف محلی</span></div>
+                  <div class="bg-navy/6 rounded-lg py-2 px-1 text-xs font-bold text-navy">نظر ۳<br/><span class="text-slate-500 font-normal">آزادی مطلق</span></div>
+                  <div class="bg-navy/6 rounded-lg py-2 px-1 text-xs font-bold text-navy">نظر ۴<br/><span class="text-slate-500 font-normal">پوشش حداقلی</span></div>
+                  <div class="bg-navy/6 rounded-lg py-2 px-1 text-xs font-bold text-navy">نظر ۵<br/><span class="text-slate-500 font-normal">پوشش کامل</span></div>
+                </div>
+              </div>
+
+              <!-- Complementary Witness -->
+              <div class="bg-teal/8 border border-teal/30 rounded-2xl p-4 flex items-center justify-between gap-4">
+                <div>
+                  <div class="text-xs font-extrabold text-teal mb-1">شاهد مکمل • درس دوم (ص ۳۰)</div>
+                  <div class="text-sm font-bold text-navy">مثال گریه کودک برای نخوردن داروی تلخ (محدودیت تشخیص بشر)</div>
+                </div>
+                <div class="font-quran text-xl font-bold text-navy bg-white px-4 py-2 rounded-xl border border-teal/20 shrink-0">
+                  «وَاللَّهُ يَعْلَمُ وَأَنْتُمْ لَا تَعْلَمُونَ» <span class="font-sans text-xs text-slate-500">(بقره/۲۱۶)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Column (5 cols): Navy Pull-Quote -->
+            <div class="md:col-span-5 bg-navy text-white rounded-3xl p-8 shadow-xl flex flex-col justify-between relative overflow-hidden">
+              <div class="text-6xl font-serif text-goldLight/25 leading-none select-none">«</div>
+              <div class="my-auto">
+                <div class="text-xs font-bold text-goldLight mb-3">نقل دقیق از صفحه ۱۳۸ کتاب هفتم:</div>
+                <p class="text-2xl font-bold leading-relaxed text-white">
+                  «خدا با تعیین کردن اندازه پوشش، کار ما را آسان کرده است.
+                  <span class="text-goldLight font-black block mt-3">بالاتر از حرف خدا که حرفی نیست.</span>»
+                </p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-white/15 text-xs text-slate-300">
+                بدون حتی یک خط توجیه پزشکی یا آمار دانشگاهی!
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Bridge -->
+          <div class="bg-gold/18 border border-gold/50 rounded-xl px-6 py-3 flex items-center justify-between">
+            <span class="text-sm md:text-base font-extrabold text-navy">
+              مؤلف نه مقاله پزشکی آورد، نه آمار دانشگاهی! حالا وقت باز کردن قفل اول بوم (مبنا) رسیده است...
+            </span>
+            <span class="text-terracotta font-black text-sm">🔓 گشایش قفل اول ←</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 7: پرده ۳: گشایش مبنا — ستون ۱ از ۳: افقِ ابدیت -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="7" data-stage="3">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-navy text-xs font-black mb-2">
+              <span>🔓 قفل اول باز شد</span>
+              <span>• مبنا: اضطرار بشر به دین (ستون ۱ از ۳)</span>
+              <span class="text-terracotta">• دقیقه ۲۰ تا ۲۷</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              سؤالِ مچ‌گیرانه از هر مکتب: برنامه‌ات <span class="text-terracotta">تا مرگ</span> است یا <span class="text-teal">تا ابد</span>؟
+            </h2>
+          </div>
+
+          <!-- Clean Inline SVG Timeline -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+            <svg viewBox="0 0 1080 135" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="eternityGrad" x1="100%" y1="0%" x2="0%" y2="0%">
+                  <stop offset="0%" stop-color="#C89B3C"/>
+                  <stop offset="60%" stop-color="#F3D18A"/>
+                  <stop offset="100%" stop-color="#FAF6EF" stop-opacity="0.2"/>
+                </linearGradient>
+              </defs>
+              <!-- Right segment: Dunya (Short) -->
+              <line x1="1020" y1="68" x2="730" y2="68" stroke="#13294B" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="1020" cy="68" r="10" fill="#13294B"/>
+              <text x="1020" y="106" text-anchor="middle" font-family="Vazirmatn" font-size="14" font-weight="800" fill="#13294B">تولد</text>
+              <text x="875" y="42" text-anchor="middle" font-family="Vazirmatn" font-size="16" font-weight="900" fill="#13294B">دنیا: دارُ مَمَرّ (گذرگاه کوتاه)</text>
+
+              <!-- Gate of Death -->
+              <rect x="695" y="34" width="36" height="68" rx="8" fill="#C85A32"/>
+              <text x="713" y="74" text-anchor="middle" font-family="Vazirmatn" font-size="13" font-weight="900" fill="#FFFFFF">مرگ</text>
+
+              <!-- Left segment: Eternity (Infinite Gold) -->
+              <line x1="692" y1="68" x2="60" y2="68" stroke="url(#eternityGrad)" stroke-width="14" stroke-linecap="round"/>
+              <polygon points="40,68 74,50 74,86" fill="#C89B3C"/>
+              <text x="380" y="42" text-anchor="middle" font-family="Vazirmatn" font-size="19" font-weight="900" fill="#1D6F63">آخرت: دارُ مَقَرّ (اقامتگاه ابدی • فِيهَا خَالِدُونَ)</text>
+              <text x="380" y="106" text-anchor="middle" font-family="Vazirmatn" font-size="14" font-weight="700" fill="#9A7222">∞ بی‌نهایتِ درخشان</text>
+            </svg>
+          </div>
+
+          <!-- Two Scripture Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 slide-body-grid">
+            <div class="bg-navy text-white rounded-2xl p-6 shadow-md">
+              <div class="text-xs font-bold text-goldLight mb-2">قرآن کریم • سوره مؤمنون، آیه ۱۱۵</div>
+              <div class="font-quran text-2xl md:text-3xl leading-relaxed text-white">
+                «أَفَحَسِبْتُمْ أَنَّمَا خَلَقْنَاكُمْ عَبَثًا وَأَنَّكُمْ إِلَيْنَا لَا تُرْجَعُونَ»
+              </div>
+            </div>
+            <div class="bg-white border-2 border-gold/40 rounded-2xl p-6 shadow-sm">
+              <div class="text-xs font-bold text-teal mb-2">امام علی (ع) • الأمالی صدوق، ص ۲۲۰</div>
+              <div class="font-quran text-2xl md:text-3xl leading-relaxed text-navy">
+                «إِنَّ الدُّنْيَا دَارُ مَمَرٍّ وَالْآخِرَةَ دَارُ مَقَرٍّ، فَخُذُوا مِنْ مَمَرِّكُمْ لِمَقَرِّكُمْ»
+              </div>
+            </div>
+          </div>
+
+          <!-- Textbook Link Chip -->
+          <div class="bg-creamDark border border-gold/40 rounded-xl px-5 py-3 flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-terracotta text-white text-xs font-black shrink-0">📖 شاهد کتاب (ص ۸۵)</span>
+            <span class="text-sm md:text-base font-bold text-navy">
+              داستان قارون: «از ثروتت برای آخرت بردار؛ در دنیا چقدر مصرف می‌کنی؟»
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 8: پرده ۳: گشایش مبنا — ستون ۲ از ۳: شبکه روابط ۵گانه -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="8" data-stage="3">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-navy text-xs font-black mb-2">
+              <span>🔓 مبنا: اضطرار بشر به دین (ستون ۲ از ۳)</span>
+              <span class="text-terracotta">• دقیقه ۲۷ تا ۳۴</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              سعادت ابدی در گرو تنظیم دقیق <span class="text-teal">۵ رابطه پیچیده</span> است
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-7 my-auto slide-body-grid">
+            <!-- Right Column: 5 Visual Nodes -->
+            <div class="md:col-span-7 flex flex-col gap-3">
+              <div class="bg-white rounded-xl border-r-4 border-navy p-3.5 shadow-sm flex items-center gap-4">
+                <span class="w-9 h-9 rounded-lg bg-navy text-white font-black flex items-center justify-center shrink-0">۱</span>
+                <div>
+                  <div class="font-extrabold text-navy text-base">رابطه با خود</div>
+                  <div class="text-xs text-slate-500">شناخت و مدیریت نفس</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl border-r-4 border-gold p-3.5 shadow-sm flex items-center gap-4">
+                <span class="w-9 h-9 rounded-lg bg-gold text-navyDeep font-black flex items-center justify-center shrink-0">۲</span>
+                <div>
+                  <div class="font-extrabold text-navy text-base">رابطه با خدا</div>
+                  <div class="text-xs text-slate-500">قانون دقیق نیایش و عبادت؟</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl border-r-4 border-terracotta p-3.5 shadow-sm flex items-center gap-4">
+                <span class="w-9 h-9 rounded-lg bg-terracotta text-white font-black flex items-center justify-center shrink-0">۳</span>
+                <div>
+                  <div class="font-extrabold text-navy text-base">رابطه با دیگران</div>
+                  <div class="text-xs text-slate-500">خانواده، معلم و شاگرد، همسایه (ص ۷۰، ۷۴، ۱۰۹، ۱۳۰)</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl border-r-4 border-teal p-3.5 shadow-sm flex items-center gap-4">
+                <span class="w-9 h-9 rounded-lg bg-teal text-white font-black flex items-center justify-center shrink-0">۴</span>
+                <div>
+                  <div class="font-extrabold text-navy text-base">رابطه با طبیعت</div>
+                  <div class="text-xs text-slate-500">مرز خوراک، حق حیوانات و زباله (ص ۷۷، ۹۸، ۱۰۳، ۱۰۶)</div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl border-r-4 border-indigo-600 p-3.5 shadow-sm flex items-center gap-4">
+                <span class="w-9 h-9 rounded-lg bg-indigo-600 text-white font-black flex items-center justify-center shrink-0">۵</span>
+                <div>
+                  <div class="font-extrabold text-navy text-base">رابطه با عوالم پنهان</div>
+                  <div class="text-xs text-slate-500">فرشتگان، خط وسوسه‌های ابلیس و استعاذه (ص ۱۵ و ۲۴)</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Left Column: Navy Dilemma Card -->
+            <div class="md:col-span-5 bg-navy text-white rounded-3xl p-7 shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="text-xs font-bold text-goldLight uppercase tracking-wider mb-2">چالش قانون‌گذاری</div>
+                <h3 class="text-2xl font-black leading-snug mb-5">
+                  چرا یک شعار کلی مثل «احترام بگذار» کافی نیست؟
+                </h3>
+                <div class="space-y-4">
+                  <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+                    <div class="text-xs font-bold text-goldLight mb-1">مثال خانواده:</div>
+                    <div class="text-sm leading-relaxed">رفتار با پدری که فرزند را در «پرِ قو» بزرگ کرده <span class="text-terracotta font-black">vs</span> پدری که گرفتار «اعتیاد» بوده!</div>
+                  </div>
+                  <div class="bg-white/10 rounded-xl p-4 border border-white/10">
+                    <div class="text-xs font-bold text-goldLight mb-1">مثال کلاس:</div>
+                    <div class="text-sm leading-relaxed">تواضع معلم با دانش‌آموز «مطیع» <span class="text-terracotta font-black">vs</span> دانش‌آموز «سرکش»!</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-5 pt-4 border-t border-white/15 text-base font-extrabold text-goldLight leading-snug">
+                چه کسی جز خالقِ این شبکه، علمِ وضعِ قانون بی‌نقص برای هر ۵ رابطه را دارد؟
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 9: پرده ۳: گشایش مبنا — ستون ۳ از ۳: چرخه آزمون و خطا -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="9" data-stage="3">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/20 border border-gold/50 text-navy text-xs font-black mb-2">
+              <span>🔓 مبنا تکمیل شد (۳ از ۳): اضطرار بشر به دین</span>
+              <span class="text-terracotta">• دقیقه ۳۴ تا ۴۲</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              آیا می‌توان <span class="text-teal">ابدیت</span> را به چرخه <span class="text-terracotta">آزمون و خطا</span> سپرد؟
+            </h2>
+          </div>
+
+          <!-- 4-Step Cycle Strip -->
+          <div class="grid grid-cols-4 gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="bg-navy/5 rounded-xl p-3 text-center">
+              <div class="text-xs font-black text-terracotta mb-1">گام ۱</div>
+              <div class="text-sm font-extrabold text-navy">کشف و فرضیه</div>
+            </div>
+            <div class="bg-navy/5 rounded-xl p-3 text-center">
+              <div class="text-xs font-black text-terracotta mb-1">گام ۲</div>
+              <div class="text-sm font-extrabold text-navy">تجویز عمومی</div>
+            </div>
+            <div class="bg-terracotta/10 rounded-xl p-3 text-center">
+              <div class="text-xs font-black text-terracotta mb-1">گام ۳</div>
+              <div class="text-sm font-extrabold text-terracotta">کشف عارضه مخرب</div>
+            </div>
+            <div class="bg-navy text-white rounded-xl p-3 text-center">
+              <div class="text-xs font-black text-goldLight mb-1">گام ۴ ↻</div>
+              <div class="text-sm font-extrabold">منع و بازنگری (تکرار بی‌پایان!)</div>
+            </div>
+          </div>
+
+          <!-- 3 Crisp Example Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 slide-body-grid">
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-terracotta/12 text-terracotta flex items-center justify-center font-black text-lg mb-3">✚</div>
+              <h3 class="text-lg font-black text-navy mb-2">پزشکی</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                داروهایی که سال‌ها تجویز و سپس به دلیل عوارض مخرب ممنوع می‌شوند.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-teal/12 text-teal flex items-center justify-center font-black text-lg mb-3">📱</div>
+              <h3 class="text-lg font-black text-navy mb-2">آموزش و فناوری</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                موبایل که دیروز وسیله ممنوعه مدارس بود و امروز ابزار ضروری یادگیری است.
+              </p>
+            </div>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="w-10 h-10 rounded-xl bg-navy/10 text-navy flex items-center justify-center font-black text-lg mb-3">⚖</div>
+              <h3 class="text-lg font-black text-navy mb-2">قوانین اجتماعی غرب</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                چرخش ۱۸۰ درجه‌ای در قوانین ازدواج و روابط صرفاً بر اساس تغییر ذائقه جامعه، نه حقیقت ثابت.
+              </p>
+            </div>
+          </div>
+
+          <!-- Gold-bordered Unlock Banner -->
+          <div class="bg-navy text-white border-2 border-gold rounded-2xl px-7 py-4 shadow-lg flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🔓</span>
+              <div>
+                <div class="text-xs font-bold text-goldLight">جمع‌بندی قفل اول (مبنا):</div>
+                <div class="text-base md:text-lg font-black">
+                  ابدیت + پیچیدگی روابط ۵گانه + خطاپذیری علم بشر ◄ <span class="text-goldLight">اضطرار قطعی بشر به برنامه جامع الهی (دین)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 10: پرده ۴: گشایش اصل — دین، سبک زندگی است -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="10" data-stage="4">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal/15 border border-teal/40 text-teal text-xs font-black mb-2">
+              <span>🔓 قفل دوم باز شد • اصل چهارم کتاب</span>
+              <span class="text-terracotta">• دقیقه ۴۲ تا ۵۵</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              از <span class="text-slate-400 line-through decoration-terracotta">دینِ جزیره‌ای</span> تا <span class="text-teal">دینِ جریانی</span> (سبک زندگی)
+            </h2>
+          </div>
+
+          <!-- Two Contrasting Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto slide-body-grid">
+            <!-- Island Model -->
+            <div class="bg-slate-100 rounded-2xl border-2 border-slate-300 p-6 flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-extrabold mb-3">
+                  <span>❌ مدل تقلیل‌یافته (جزیره‌ای / مدل یک‌شنبه‌ای)</span>
+                </div>
+                <p class="text-base md:text-lg font-bold text-slate-700 leading-relaxed">
+                  دین = تقویم مناسک خشک و رساله ناقصِ جدا از ورزش، بازار، دوستی و فضای مجازی.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-slate-200 text-xs font-semibold text-slate-500">
+                نتیجه: گسست عمیق بین کلاس دینی و زندگی واقعی نوجوان
+              </div>
+            </div>
+
+            <!-- Flowing Model -->
+            <div class="bg-teal text-white rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-extrabold mb-3">
+                  <span>✅ اصل کتاب نونگاشت (جریانی — مقدمه ص ۸)</span>
+                </div>
+                <p class="text-base md:text-lg font-bold leading-relaxed mb-4">
+                  دین = شریانِ تمام لحظات زندگی؛ احکام کاربردی و موقعیت‌محور، نه رساله ناقص.
+                </p>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-3 border-t border-white/20">
+                <div class="bg-white/15 rounded-xl px-3 py-2 text-center text-sm font-black">«با دین باید زندگی کرد»</div>
+                <div class="bg-white/15 rounded-xl px-3 py-2 text-center text-sm font-black">«با دین می‌شود زندگی کرد»</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Warm Gold Story Card -->
+          <div class="bg-gold/18 border-2 border-gold rounded-2xl p-5 flex items-start gap-4">
+            <div class="w-12 h-12 rounded-xl bg-gold text-navyDeep flex items-center justify-center font-black text-xl shrink-0">★</div>
+            <div>
+              <div class="text-xs font-black text-terracotta mb-1">تجربه واقعی کفِ کلاس (خانم انجم‌روز)</div>
+              <p class="text-sm md:text-base font-bold text-navy leading-relaxed">
+                دانش‌آموزی که اول سال برای نشستن به بغل‌دستی‌اش لگد می‌زد، وسط سال با یک جمله معلم («جا دادن به هم‌کلاسی هم مصداق بندگی خداست») مکث کرد و گفت: <span class="text-teal font-black">«باشه، بیا بشین!»</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 11: پرده ۵: گشایش روش — بازوی اول: پرهیز از توجیه علمی -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="11" data-stage="5">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta/15 border border-terracotta/40 text-terracotta text-xs font-black mb-2">
+              <span>🔓 قفل سوم باز شد • روش ۹ (پاسخ به معمای هوش مصنوعی)</span>
+              <span>• دقیقه ۵۵ تا ۶۳</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              تله <span class="text-terracotta">توجیه دین با علم تجربی</span>؛ چرا روی شنِ روان خانه نسازیم؟
+            </h2>
+          </div>
+
+          <!-- Two Contrasting Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-7 my-auto slide-body-grid">
+            <!-- Red Line: Shifting Sand -->
+            <div class="bg-white rounded-3xl border-2 border-terracotta p-7 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3.5 py-1 rounded-full bg-terracotta/12 text-terracotta text-xs font-black">❌ خط قرمز (بنای حکم ثابت روی علم متغیر)</span>
+                  <!-- Shifting Sand SVG -->
+                  <svg class="w-9 h-9 text-terracotta" viewBox="0 0 36 36" fill="none">
+                    <path d="M4 26C10 21 16 30 22 25C26 22 30 24 32 26" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M8 19L18 9L28 19" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/>
+                  </svg>
+                </div>
+                <p class="text-base font-extrabold text-navy mb-3">
+                  در عصر هوش مصنوعی، نوجوان در ۱۰ ثانیه مقاله متضاد می‌آورد!
+                </p>
+                <ul class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracotta font-black">•</span>
+                    <span>شما از مقاله آثار پوشش بر تمرکز می‌گویید ◄ او مقاله کمبود ویتامین D و پوکی استخوان می‌آورد!</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-terracotta font-black">•</span>
+                    <span>درباره مضرات یک گناه می‌گویید ◄ او مقاله فواید کنترل‌شده می‌آورد!</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Book Method: Solid Rock -->
+            <div class="bg-navy text-white rounded-3xl border-2 border-gold p-7 shadow-xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3.5 py-1 rounded-full bg-gold/25 text-goldLight text-xs font-black">✅ روش کتاب (تکیه بر صخره وحی)</span>
+                  <!-- Solid Rock SVG -->
+                  <svg class="w-9 h-9 text-goldLight" viewBox="0 0 36 36" fill="none">
+                    <path d="M4 28L12 12L21 16L27 9L32 28H4Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <div class="text-xs font-bold text-goldLight mb-2">درس ۱۰ کتاب هفتم • ص ۱۳۸ و ۱۴۵</div>
+                <p class="text-base md:text-lg font-bold leading-relaxed text-slate-100">
+                  فلسفه حجاب و کنترل نگاه با فرضیات متغیر آزمایشگاه توجیه نمی‌شود؛ بر پایه
+                  <span class="text-goldLight font-black">حکمت مطلق الهی</span> و
+                  <span class="text-goldLight font-black">شکر نعمت زیبایی و چشم</span>
+                  بنا شده است.
+                </p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-white/15 text-xs font-bold text-emerald-300">
+                ← این دقیقاً همان «گزینه ج» در رأی‌گیری اسلاید ۴ بود!
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Highlight Strip -->
+          <div class="bg-terracotta text-white rounded-xl px-6 py-3.5 text-center text-base md:text-lg font-black shadow">
+            «هرگاه حکم الهی را با علم متغیر توجیه کردی، با تغییر همان علم، ایمان نوجوان فرو می‌ریزد.»
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 12: پرده ۵: گشایش روش — بازوی دوم: پیوند با زیست روزمره -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="12" data-stage="5">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-7">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-teal/15 border border-teal/40 text-teal text-xs font-black mb-2">
+              <span>🔓 قفل سوم تکمیل شد • روش ۴ (تبیین نسبت مسائل روزمره با دین)</span>
+              <span class="text-terracotta">• دقیقه ۶۳ تا ۷۰</span>
+            </div>
+            <h2 class="text-3xl md:text-4xl font-black text-navy">
+              حکم بر پایه <span class="text-gold">وحیِ ثابت</span> است؛ اما زمینِ اجرایش <span class="text-teal">جیب و موبایل نوجوان</span>!
+            </h2>
+          </div>
+
+          <!-- 4 Crisp Example Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5 my-auto slide-body-grid">
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-navy text-goldLight flex items-center justify-center font-black text-xl shrink-0">۱</div>
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="text-lg font-black text-navy">گوشی هوشمند و قرآن</h3>
+                  <span class="text-xs font-bold bg-navy/8 text-navy px-2 py-0.5 rounded">ص ۲۵</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  حکم لمس آیات قرآن روی صفحه موبایل در نرم‌افزارهای قرآنی.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-terracotta text-white flex items-center justify-center font-black text-xl shrink-0">۲</div>
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="text-lg font-black text-navy">تنش با پدر بر سر خرید گوشی</h3>
+                  <span class="text-xs font-bold bg-terracotta/12 text-terracotta px-2 py-0.5 rounded">ص ۳۸–۳۹</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  پیوند چالش واقعی نوجوان با آیه <span class="font-quran text-base font-bold text-navy">«عَسَى أَنْ تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَكُمْ»</span>.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-teal text-white flex items-center justify-center font-black text-xl shrink-0">۳</div>
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="text-lg font-black text-navy">آپارتمان‌نشینی، بازار و حیوانات</h3>
+                  <span class="text-xs font-bold bg-teal/12 text-teal px-2 py-0.5 rounded">ص ۷۴، ۱۰۳، ۱۱۷–۱۱۸</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  پارک دوبل، سد معبر، صداقت در تبلیغات و حق حیوان.
+                </p>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm flex items-start gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-gold text-navyDeep flex items-center justify-center font-black text-xl shrink-0">۴</div>
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <h3 class="text-lg font-black text-navy">زیست دیجیتال و امنیت ملی</h3>
+                  <span class="text-xs font-bold bg-gold/20 text-navy px-2 py-0.5 rounded">ص ۴۳، ۹۳، ۱۵۸</span>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                  امانت‌داری آنلاین، مدیریت بازی‌ها و پاک کردن فوری فیلم پدافند توسط «آرمان».
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-navy/6 border border-navy/15 rounded-xl px-6 py-3 text-center text-sm font-extrabold text-navy">
+            دو بازوی روش: نه دین را به علم متغیر آویزان می‌کنیم، نه آن را در تاریخ حبس می‌کنیم!
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 13: پرده ۶: آزمون صحنه و خنثی‌سازی اعتراض سخت -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-light" data-slide="13" data-stage="6">
+        <div class="live-canvas-bar"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-black mb-1.5">
+                <span>⚡ آزمون صحنه • شبیه‌سازی اعتراض واقعی در آمفی‌تئاتر</span>
+                <span>• دقیقه ۷۰ تا ۸۳</span>
+              </div>
+              <h2 class="text-2xl md:text-3xl font-black text-navy">اعتراض سخت سالن را چطور خنثی کنیم؟</h2>
+            </div>
+            <!-- Timer + Reveal Button -->
+            <div class="flex items-center gap-2.5 shrink-0 no-print">
+              <span id="timer-s13-display" class="font-mono text-xl font-black text-navy bg-white border border-slate-300 px-3 py-1 rounded-lg">۰۳:۰۰</span>
+              <button onclick="toggleTimer('s13')" id="timer-s13-btn" class="px-3 py-1.5 rounded-lg bg-navy hover:bg-slate-800 text-white text-xs font-extrabold transition">شروع</button>
+              <button onclick="resetTimer('s13')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-navy text-xs font-bold transition">بازنشانی</button>
+            </div>
+          </div>
+
+          <!-- Prominent Objection Bubble -->
+          <div class="bg-navy text-white rounded-3xl p-6 shadow-xl border-r-8 border-terracotta relative">
+            <div class="text-xs font-bold text-goldLight mb-2">اعتراض یک معلم باتجربه وسط سالن:</div>
+            <p class="text-xl md:text-2xl font-black leading-relaxed">
+              «پس یعنی علم تجربی بی‌ارزش است؟ اگر نباید از علم بگوییم، چرا خودِ کتاب هفتم (ص ۸۰ و ۸۱) از تریلیون‌ها سلول، پمپاژ خون قلب و کهکشان راه شیری صحبت کرده است؟!»
+            </p>
+          </div>
+
+          <!-- Toggle Button -->
+          <div class="flex justify-center no-print">
+            <button id="reveal-s13-btn" onclick="toggleSlide13Answer()" class="px-7 py-2.5 rounded-full bg-terracotta hover:bg-orange-700 text-white font-black text-sm shadow-lg transition flex items-center gap-2">
+              <span>🔓 نمایش پاسخ معماری‌شده</span>
+            </button>
+          </div>
+
+          <!-- Placeholder before reveal -->
+          <div id="slide13-placeholder" class="bg-white/70 border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center text-slate-500 font-bold">
+            ۳ دقیقه گفت‌وگوی گروهی در سالن: مرز بین «توجیه علمی» و «آیات علمی کتاب (ص ۸۰–۸۱)» چیست؟
+          </div>
+
+          <!-- Revealed Answer (2 Contrasting Cards) -->
+          <div id="slide13-answer" class="hidden grid-cols-1 md:grid-cols-2 gap-6 slide-body-grid">
+            <div class="bg-white rounded-2xl border-2 border-terracotta p-5 shadow-md">
+              <div class="text-xs font-black text-terracotta mb-2">❌ علم در نقش «توجیه‌گر و تأییدکننده حکم» (ممنوع و شکننده)</div>
+              <p class="text-sm md:text-base font-bold text-navy leading-relaxed">
+                «دین درست می‌گوید چون فلان دانشگاه ثابت کرده» ◄ با اولین مقاله مخالف فرو می‌ریزد.
+              </p>
+            </div>
+            <div class="bg-teal text-white rounded-2xl p-5 shadow-lg">
+              <div class="text-xs font-black text-goldLight mb-2">✅ علم در نقش «آینه توصیف عظمت خالق» (مطلوب و قرآنی)</div>
+              <p class="text-sm md:text-base font-bold leading-relaxed">
+                دقیقاً همان کاری که کتاب در <strong>صفحات ۸۰ و ۸۱</strong> می‌کند — بیان شگفتی سلول‌ها و کهکشان برای رسیدن به <strong>خشیت و تعظیم خالق</strong> («مغزم داشت از این همه عظمت سوت می‌کشید»)، نه اثبات و توجیه حکم!
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SLIDE 14: پرده ۷: بومِ زنده کامل‌شده — نقشه جیبی معلم (DARK) -->
+      <!-- ============================================================ -->
+      <section class="slide blueprint-dark text-white" data-slide="14" data-stage="7">
+        <div class="live-canvas-bar dark-mode"></div>
+        <div class="flex-1 flex flex-col justify-between px-14 py-6">
+          <div class="flex items-center justify-between gap-4">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/25 border border-goldLight/50 text-goldLight text-xs font-black mb-1.5">
+                <span>🏆 پرده ۷: بومِ زنده کامل‌شده • نقشه جیبی معلم</span>
+                <span>• دقیقه ۸۳ تا ۹۰</span>
+              </div>
+              <h2 class="text-2xl md:text-3xl font-black text-white">
+                تمام ۹۰ دقیقه در یک قاب • <span class="text-goldLight">بوم معماری‌شده پودمان</span>
+              </h2>
+            </div>
+            <span class="text-xs text-slate-300 bg-white/10 px-3 py-1.5 rounded-lg no-print">روی هر لایه کلیک کنید</span>
+          </div>
+
+          <!-- 4 Interactive Clickable Architectural Rows -->
+          <div class="flex flex-col gap-3 my-auto">
+            <!-- Row 1 -->
+            <div onclick="selectBlueprintRow(0)" id="bp-row-0" class="blueprint-row selected-row bg-terracotta/25 border border-terracotta rounded-2xl px-6 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-terracotta text-white font-black flex items-center justify-center shrink-0">۱</span>
+                <div>
+                  <div class="text-xs font-bold text-orange-200">قلاب و شاهد</div>
+                  <div class="text-base md:text-lg font-extrabold text-white">۱۱ ایستگاه حاج آقا محمدی (ص ۲۳–۱۵۷) + ۵ نظر متضاد پوشش (ص ۱۳۷–۱۳۸) + چالش AI</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-orange-200 shrink-0 hidden md:inline">شروع معکوس</span>
+            </div>
+
+            <!-- Row 2 -->
+            <div onclick="selectBlueprintRow(1)" id="bp-row-1" class="blueprint-row bg-gold/20 border border-gold rounded-2xl px-6 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-gold text-navyDeep font-black flex items-center justify-center shrink-0">۲</span>
+                <div>
+                  <div class="text-xs font-bold text-goldLight">مبنا (ریشه)</div>
+                  <div class="text-base md:text-lg font-extrabold text-white">اضطرار بشر به دین (ابدیت + روابط ۵گانه + خطاپذیری علم بشر)</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-goldLight shrink-0 hidden md:inline">🔓 قفل اول</span>
+            </div>
+
+            <!-- Row 3 -->
+            <div onclick="selectBlueprintRow(2)" id="bp-row-2" class="blueprint-row bg-teal/25 border border-teal rounded-2xl px-6 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-teal text-white font-black flex items-center justify-center shrink-0">۳</span>
+                <div>
+                  <div class="text-xs font-bold text-emerald-200">اصل (جهت)</div>
+                  <div class="text-base md:text-lg font-extrabold text-white">دین، سبک زندگی است (خروج از جزیره مناسک ص ۸ به تمام لحظات)</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-emerald-200 shrink-0 hidden md:inline">🔓 قفل دوم</span>
+            </div>
+
+            <!-- Row 4 -->
+            <div onclick="selectBlueprintRow(3)" id="bp-row-3" class="blueprint-row bg-blue-500/20 border border-blue-400 rounded-2xl px-6 py-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <span class="w-10 h-10 rounded-xl bg-blue-500 text-white font-black flex items-center justify-center shrink-0">۴</span>
+                <div>
+                  <div class="text-xs font-bold text-blue-200">روش (اجرا)</div>
+                  <div class="text-base md:text-lg font-extrabold text-white">پرهیز از توجیه علمی (ص ۱۳۸، ۱۴۵) + پیوند با زیست روزمره (ص ۲۵، ۳۸، ۷۴، ۱۵۸)</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-blue-200 shrink-0 hidden md:inline">🔓 قفل سوم</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Textbook Reference Strip -->
+          <div id="bp-detail-strip" class="bg-white/10 border border-white/15 rounded-xl px-5 py-2.5 text-xs md:text-sm text-goldLight font-medium flex items-center gap-2">
+            <span>📖 ارجاع دقیق به کتاب هفتم:</span>
+            <span id="bp-detail-text" class="text-white font-bold">صفحات ۲۳، ۳۷، ۴۸، ۶۰، ۷۴، ۸۸، ۱۰۳، ۱۱۷، ۱۳۰، ۱۴۴، ۱۵۷–۱۵۸ (۱۱ ایستگاه) + ص ۱۳۷–۱۳۸ (آزمایش ۵ نظر متضاد) + ص ۳۰ (مثال کودک و دارو)</span>
+          </div>
+
+          <!-- Glowing Gold Takeaway Card -->
+          <div class="bg-gradient-to-l from-gold/30 via-gold/20 to-gold/30 border-2 border-goldLight rounded-2xl px-8 py-4 text-center shadow-2xl">
+            <p class="text-xl md:text-2xl font-black text-goldLight tracking-tight">
+              «دین را بر صخره <span class="text-white underline decoration-goldLight">وحی</span> بنا کن، اما در خیابانِ <span class="text-white underline decoration-goldLight">زندگیِ امروزِ</span> نوجوان روایتش کن.»
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ==================== FLOATING CONTROL DOCK (NO PRINT) ==================== -->
+  <div class="no-print fixed bottom-3 left-1/2 -translate-x-1/2 z-50 bg-navyDeep/95 backdrop-blur-md border border-goldLight/25 text-white rounded-2xl px-3 py-2 shadow-2xl flex items-center gap-2 max-w-[96vw] overflow-x-auto">
+    <!-- Slide Menu Drawer Toggle -->
+    <button onclick="toggleDrawer('toc-drawer')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold flex items-center gap-1.5 shrink-0 transition" title="فهرست ۱۴ اسلاید">
+      <span>☰</span>
+      <span class="hidden sm:inline">فهرست ۱۴ اسلاید</span>
+    </button>
+
+    <div class="w-px h-5 bg-white/15 shrink-0"></div>
+
+    <!-- Navigation -->
+    <button onclick="prevSlide()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-extrabold transition shrink-0" title="اسلاید قبلی (کلید جهت راست)">
+      → قبلی
+    </button>
+    <div id="slide-counter" class="px-2.5 text-xs font-black text-goldLight tabular-nums shrink-0">
+      ۰۱ / ۱۴
+    </div>
+    <button onclick="nextSlide()" class="px-3 py-1.5 rounded-xl bg-terracotta hover:bg-orange-600 text-xs font-extrabold transition shrink-0" title="اسلاید بعدی (کلید جهت چپ یا Space)">
+      بعدی ←
+    </button>
+
+    <div class="w-px h-5 bg-white/15 shrink-0"></div>
+
+    <!-- Presenter Script Toggle -->
+    <button id="notes-toggle-btn" onclick="toggleDrawer('notes-drawer')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-gold/30 text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
+      <span>🎙</span>
+      <span>یادداشت مدرس</span>
+    </button>
+
+    <!-- Fullscreen -->
+    <button onclick="toggleFullscreen()" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold shrink-0 transition hidden sm:inline-flex items-center gap-1">
+      <span>⛶</span>
+      <span>تمام‌صفحه</span>
+    </button>
+
+    <!-- Print / PDF Export -->
+    <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-gold hover:bg-amber-400 text-navyDeep text-xs font-black shrink-0 transition flex items-center gap-1.5 shadow">
+      <span>📄</span>
+      <span>خروجی PDF (۱۶:۹) برای ارسال در پیام‌رسان</span>
+    </button>
+  </div>
+
+  <!-- ==================== RIGHT TOC DRAWER (NO PRINT) ==================== -->
+  <aside id="toc-drawer" class="no-print fixed top-0 right-0 bottom-0 w-80 max-w-[85vw] bg-navyDeep/98 text-white border-l border-goldLight/25 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 border-b border-white/15 flex items-center justify-between">
+      <h3 class="font-black text-base text-goldLight">فهرست ۱۴ اسلاید پودمان</h3>
+      <button onclick="toggleDrawer('toc-drawer')" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center font-bold">✕</button>
+    </div>
+    <div id="toc-list" class="flex-1 overflow-y-auto custom-scroll p-3 space-y-1.5">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- ==================== PRESENTER SCRIPT PANEL (NO PRINT) ==================== -->
+  <aside id="notes-drawer" class="no-print fixed bottom-16 left-1/2 -translate-x-1/2 w-[780px] max-w-[94vw] bg-navyDeep/98 text-white border border-goldLight/40 rounded-2xl shadow-2xl z-40 hidden flex-col overflow-hidden">
+    <div class="px-5 py-3 bg-gold/15 border-b border-goldLight/25 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-goldLight">🎙</span>
+        <span class="font-black text-sm text-goldLight">یادداشت مدرس و راهنمای تسهیل‌گری آمفی‌تئاتر</span>
+        <span id="notes-timing" class="text-xs bg-white/10 px-2.5 py-0.5 rounded-full text-slate-200 font-bold"></span>
+      </div>
+      <button onclick="toggleDrawer('notes-drawer')" class="text-xs bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg font-bold">بستن ✕</button>
+    </div>
+    <div class="p-5 text-sm md:text-base leading-relaxed text-slate-100" id="notes-content">
+      <!-- Populated by JS -->
+    </div>
+  </aside>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    // Convert English digits to Persian digits
+    function toPersian(num) {
+      const persianDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+      return String(num).replace(/\d/g, d => persianDigits[d]);
+    }
+
+    // Slide Metadata & Presenter Notes
+    const slidesMeta = [
+      {
+        title: '۱. جلد: از یک دعوای خیابانی تا ابدیت',
+        timing: 'شروع جلسه',
+        note: 'توضیح کوتاه برای همکاران: این نمونه جایگزین روش خطی قدیمی (گفتنِ همه مبانی، بعد همه اصول، بعد همه روش‌ها) است. در این قالب اول ذهن مخاطب درگیر یک چالش واقعی می‌شود، بعد خودش با دیدن شاهد کتاب، زنجیره مبنا ← اصل ← روش را کشف می‌کند.'
+      },
+      {
+        title: '۲. بوم زنده در حالت قفل (شروع معکوس)',
+        timing: 'دقیقه ۰ تا ۵',
+        note: 'در شروع جلسه فقط این نقشه قفل‌شده را نشان می‌دهید تا هم معلم سال‌اولی و هم معلم ۲۵ سال سابقه کنجکاو شوند و گارد «اینا رو که بلدیم» نداشته باشند.'
+      },
+      {
+        title: '۳. پرده ۱: قلاب چالش — دو معمای یک زنگ دینی',
+        timing: 'دقیقه ۵ تا ۱۰',
+        note: 'این دو صحنه را با لحن روایی و واقعی تعریف کنید و هیچ پاسخی ندهید. بگذارید تنش ذهنی در سالن ایجاد شود.'
+      },
+      {
+        title: '۴. پرده ۱: کنش آمفی‌تئاتری — رأی‌گیری زنده',
+        timing: 'دقیقه ۸ تا ۱۰',
+        note: 'از حاضران در آمفی‌تئاتر بخواهید برای هر گزینه دست بالا ببرند و روی دکمه +۱ بزنید یا تقریبی ثبت کنید. فعلاً هیچ گزینه‌ای را رد یا تأیید نکنید! بگویید آخر جلسه به همین رأی‌گیری برمی‌گردیم.'
+      },
+      {
+        title: '۵. پرده ۲: شاهد اول — ۱۱ ایستگاه حاج آقا محمدی',
+        timing: 'دقیقه ۱۰ تا ۱۵',
+        note: '۲ دقیقه تایمر را بزنید تا معلمان دو به دو با بغل‌دستی مشورت کنند و سپس از ۳ نفر در ردیف‌های مختلف سالن میکروفون/نظر بگیرید.'
+      },
+      {
+        title: '۶. پرده ۲: شاهد دوم — آزمایش ۵ نظر متضاد',
+        timing: 'دقیقه ۱۵ تا ۲۰',
+        note: 'دقت سالن را به این نکته جلب کنید که کتاب در حساس‌ترین موضوع (حجاب) حتی یک خط توجیه پزشکی نیاورده و یک‌راست سراغ محدودیت علم و سلیقه بشر رفته است.'
+      },
+      {
+        title: '۷. پرده ۳: مبنا (۱ از ۳) — افق ابدیت',
+        timing: 'دقیقه ۲۰ تا ۲۷',
+        note: 'اینجا اولین ستون مبنای «اضطرار بشر به دین» را می‌چینید: کسی که فقط برای یک گذرگاه کوتاه برنامه می‌ریزد و اقامتگاه ابدی را نمی‌بیند، طراح قابل اعتمادی برای زندگی نیست.'
+      },
+      {
+        title: '۸. پرده ۳: مبنا (۲ از ۳) — شبکه روابط ۵گانه',
+        timing: 'دقیقه ۲۷ تا ۳۴',
+        note: 'این دو مثال ملموس (پدر پرِ قو vs پدر معتاد؛ دانش‌آموز مطیع vs سرکش) را حتماً زنده اجرا کنید تا معلم پیچیدگی قانون‌گذاری را لمس کند.'
+      },
+      {
+        title: '۹. پرده ۳: مبنا (۳ از ۳) — چرخه آزمون و خطا',
+        timing: 'دقیقه ۳۴ تا ۴۲',
+        note: 'علم بشر ارزشمند است اما هیچ دانشمندی ضمانت نمی‌دهد کشف فردا، داده امروزش را باطل نکند. پس قفل اول (مبنا) کامل شد!'
+      },
+      {
+        title: '۱۰. پرده ۴: اصل — دین، سبک زندگی است',
+        timing: 'دقیقه ۴۲ تا ۵۵',
+        note: 'اینجا معمای اول دقیقه ۵ (۱۱ ایستگاه حاج آقا محمدی) کاملاً حل می‌شود. معلم می‌بیند که حضور حاج آقا در خیابان و اورژانس یک «سلیقه ادبی» نیست، بلکه محصول مستقیمِ مبنای اضطرار و اصل سبک زندگی است.'
+      },
+      {
+        title: '۱۱. پرده ۵: روش (۱) — پرهیز از توجیه علمی دین',
+        timing: 'دقیقه ۵۵ تا ۶۳',
+        note: 'الان به نتیجه رأی‌گیری اسلاید ۴ اشاره کنید! بدون اینکه کسی را سرزنش کنید، همه خودشان می‌بینند چرا گزینه «ج» (تغییر زمین بازی) تنها راه مصونیت در عصر هوش مصنوعی است.'
+      },
+      {
+        title: '۱۲. پرده ۵: روش (۲) — پیوند با زیست روزمره',
+        timing: 'دقیقه ۶۳ تا ۷۰',
+        note: 'دو بازوی روش را کنار هم ببندید: از یک طرف دین را به علم متغیر آویزان نمی‌کنیم، از طرف دیگر آن را در تاریخ حبس نمی‌کنیم و دقیقاً به موبایل و کوچه امروز نوجوان وصل می‌کنیم.'
+      },
+      {
+        title: '۱۳. پرده ۶: آزمون صحنه و اعتراض سخت سالن',
+        timing: 'دقیقه ۷۰ تا ۸۳',
+        note: 'این نقطه اوج اعتمادسازی با معلمان ۲۵ سال سابقه است! پیش از آنکه خودشان این تناقض ظاهری را به عنوان ایراد مطرح کنند، شما آن را روی پرده می‌آورید و مرز طلایی «توجیه» و «توصیف» را باز می‌کنید.'
+      },
+      {
+        title: '۱۴. پرده ۷: بوم زنده کامل‌شده — نقشه جیبی معلم',
+        timing: 'دقیقه ۸۳ تا ۹۰',
+        note: 'این صفحه را به عنوان «نقشه یک‌صفحه‌ای» (و اسکرین‌شات نهایی) برای معلمان نگه دارید. تمام ۹۰ دقیقه در یک قاب در حافظه تصویری‌شان قفل می‌شود.'
+      }
+    ];
+
+    // Live Canvas 8 Stages
+    const canvasStages = [
+      '۰. نقشه',
+      '۱. چالش',
+      '۲. شاهد کتاب',
+      '۳. مبنا',
+      '۴. اصل',
+      '۵. روش',
+      '۶. آزمون صحنه',
+      '۷. بوم کامل'
+    ];
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentSlideIndex = 0;
+
+    // Build Live Canvas Progress Bars on Slides 2–14
+    function buildLiveCanvasBars() {
+      slides.forEach((slide) => {
+        const stageIdx = parseInt(slide.dataset.stage, 10);
+        const barEl = slide.querySelector('.live-canvas-bar');
+        if (!barEl || stageIdx < 0) return;
+
+        const isDark = barEl.classList.contains('dark-mode');
+        barEl.className = `live-canvas-bar px-10 py-2.5 border-b flex items-center justify-between gap-2 ${
+          isDark
+            ? 'bg-navyDeep/80 border-white/10 text-white'
+            : 'bg-white/85 border-navy/10 text-navy'
+        }`;
+
+        let html = `<div class="text-[11px] font-black tracking-wide shrink-0 ${isDark ? 'text-goldLight' : 'text-navy/60'}">بوم زنده:</div>`;
+        html += `<div class="flex items-center gap-1.5 flex-wrap justify-end">`;
+        canvasStages.forEach((label, idx) => {
+          let stateClass = '';
+          let icon = '';
+          if (idx < stageIdx) {
+            stateClass = isDark
+              ? 'bg-teal/35 text-emerald-200 border-teal/60'
+              : 'bg-teal/12 text-teal border-teal/30';
+            icon = '✓ ';
+          } else if (idx === stageIdx) {
+            stateClass = isDark
+              ? 'bg-gold text-navyDeep border-goldLight font-black shadow'
+              : 'bg-navy text-white border-navy font-black shadow';
+            icon = '● ';
+          } else {
+            stateClass = isDark
+              ? 'bg-white/5 text-slate-400 border-white/10'
+              : 'bg-slate-100 text-slate-400 border-slate-200';
+            icon = '🔒 ';
+          }
+          html += `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${stateClass}">${icon}${label}</span>`;
+        });
+        html += `</div>`;
+        barEl.innerHTML = html;
+      });
+    }
+
+    // Build TOC Drawer
+    function buildTOC() {
+      const tocList = document.getElementById('toc-list');
+      tocList.innerHTML = slidesMeta.map((meta, idx) => `
+        <button onclick="goToSlide(${idx}); toggleDrawer('toc-drawer');" id="toc-item-${idx}"
+          class="w-full text-right px-3.5 py-2.5 rounded-xl text-xs font-bold transition flex items-center justify-between gap-2 hover:bg-white/10">
+          <span class="truncate">${meta.title}</span>
+          <span class="text-[10px] text-goldLight/80 shrink-0">${meta.timing}</span>
+        </button>
+      `).join('');
+    }
+
+    // Show Specific Slide
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length) return;
+      slides[currentSlideIndex].classList.remove('active');
+      currentSlideIndex = index;
+      slides[currentSlideIndex].classList.add('active');
+
+      // Update counter
+      const curStr = toPersian(String(currentSlideIndex + 1).padStart(2, '0'));
+      const totStr = toPersian(String(slides.length).padStart(2, '0'));
+      document.getElementById('slide-counter').textContent = `${curStr} / ${totStr}`;
+
+      // Update Presenter Notes
+      const meta = slidesMeta[currentSlideIndex];
+      document.getElementById('notes-timing').textContent = meta.timing;
+      document.getElementById('notes-content').textContent = meta.note;
+
+      // Highlight active TOC item
+      slidesMeta.forEach((_, idx) => {
+        const el = document.getElementById(`toc-item-${idx}`);
+        if (el) {
+          el.classList.toggle('bg-terracotta', idx === currentSlideIndex);
+          el.classList.toggle('text-white', idx === currentSlideIndex);
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slides.length - 1) goToSlide(currentSlideIndex + 1);
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) goToSlide(currentSlideIndex - 1);
+    }
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+        e.preventDefault();
+        prevSlide();
+      }
+    });
+
+    // Responsive 16:9 Stage Scaling
+    function scaleStage() {
+      const scaler = document.getElementById('deck-scaler');
+      const isMobilePortrait = window.innerWidth < 768 && window.innerHeight > window.innerWidth;
+      if (isMobilePortrait) {
+        scaler.style.transform = 'none';
+        return;
+      }
+      const availW = window.innerWidth - 28;
+      const availH = window.innerHeight - 82;
+      const scale = Math.min(availW / 1280, availH / 720);
+      scaler.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', scaleStage);
+
+    // Drawers Toggle
+    function toggleDrawer(id) {
+      const el = document.getElementById(id);
+      if (id === 'toc-drawer') {
+        el.classList.toggle('translate-x-full');
+      } else {
+        el.classList.toggle('hidden');
+        el.classList.toggle('flex');
+      }
+    }
+
+    // Fullscreen Toggle
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // ==================== SLIDE 4: LIVE VOTING ====================
+    const votes = [0, 0, 0];
+    function addVote(idx) {
+      votes[idx]++;
+      renderVotes();
+    }
+    function resetVotes() {
+      votes[0] = 0; votes[1] = 0; votes[2] = 0;
+      renderVotes();
+    }
+    function renderVotes() {
+      const total = votes[0] + votes[1] + votes[2];
+      document.getElementById('vote-total').textContent = toPersian(total);
+      votes.forEach((count, i) => {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        document.getElementById(`vote-count-${i}`).textContent = toPersian(count);
+        document.getElementById(`vote-pct-${i}`).textContent = `${toPersian(pct)}٪`;
+        document.getElementById(`vote-bar-${i}`).style.width = `${pct}%`;
+      });
+    }
+
+    // ==================== SLIDES 5 & 13: COUNTDOWN TIMERS ====================
+    const timers = {
+      s5: { initial: 120, remaining: 120, interval: null },
+      s13: { initial: 180, remaining: 180, interval: null }
+    };
+
+    function formatTimer(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${toPersian(String(m).padStart(2, '0'))}:${toPersian(String(s).padStart(2, '0'))}`;
+    }
+
+    function toggleTimer(key) {
+      const t = timers[key];
+      const btn = document.getElementById(`timer-${key}-btn`);
+      if (t.interval) {
+        clearInterval(t.interval);
+        t.interval = null;
+        btn.textContent = 'ادامه';
+      } else {
+        if (t.remaining <= 0) t.remaining = t.initial;
+        btn.textContent = 'توقف';
+        t.interval = setInterval(() => {
+          t.remaining--;
+          document.getElementById(`timer-${key}-display`).textContent = formatTimer(t.remaining);
+          if (t.remaining <= 0) {
+            clearInterval(t.interval);
+            t.interval = null;
+            btn.textContent = 'پایان!';
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer(key) {
+      const t = timers[key];
+      if (t.interval) {
+        clearInterval(t.interval);
+        t.interval = null;
+      }
+      t.remaining = t.initial;
+      document.getElementById(`timer-${key}-display`).textContent = formatTimer(t.remaining);
+      document.getElementById(`timer-${key}-btn`).textContent = 'شروع';
+    }
+
+    // ==================== SLIDE 13: REVEAL ANSWER ====================
+    let slide13Revealed = false;
+    function toggleSlide13Answer() {
+      slide13Revealed = !slide13Revealed;
+      const ans = document.getElementById('slide13-answer');
+      const ph = document.getElementById('slide13-placeholder');
+      const btn = document.getElementById('reveal-s13-btn');
+      if (slide13Revealed) {
+        ans.classList.remove('hidden');
+        ans.classList.add('grid');
+        ph.classList.add('hidden');
+        btn.innerHTML = '<span>🔒 پنهان کردن پاسخ معماری‌شده</span>';
+      } else {
+        ans.classList.add('hidden');
+        ans.classList.remove('grid');
+        ph.classList.remove('hidden');
+        btn.innerHTML = '<span>🔓 نمایش پاسخ معماری‌شده</span>';
+      }
+    }
+
+    // ==================== SLIDE 14: INTERACTIVE BLUEPRINT LAYERS ====================
+    const blueprintDetails = [
+      'صفحات ۲۳، ۳۷، ۴۸، ۶۰، ۷۴، ۸۸، ۱۰۳، ۱۱۷، ۱۳۰، ۱۴۴، ۱۵۷–۱۵۸ (۱۱ ایستگاه) + ص ۱۳۷–۱۳۸ (آزمایش ۵ نظر متضاد) + ص ۳۰ (مثال کودک و دارو)',
+      'صفحه ۸۵ (داستان قارون و افق ابدیت) + صفحات ۱۵، ۲۴، ۷۰، ۷۴، ۷۷، ۹۸، ۱۰۳، ۱۰۶، ۱۰۹، ۱۳۰ (شبکه روابط ۵گانه)',
+      'مقدمه کتاب (صفحه ۸: احکام کاربردی و موقعیت‌محور؛ «با دین باید زندگی کرد» و «با دین می‌شود زندگی کرد»)',
+      'صفحات ۱۳۸ و ۱۴۵ (پرهیز از توجیه علمی در حجاب و نگاه) + صفحات ۲۵، ۳۸–۳۹، ۴۳، ۷۴، ۹۳، ۱۰۳، ۱۱۷–۱۱۸، ۱۵۸ (زیست روزمره و دیجیتال) + صفحات ۸۰–۸۱ (علم در نقش توصیف عظمت خالق)'
+    ];
+
+    function selectBlueprintRow(idx) {
+      for (let i = 0; i < 4; i++) {
+        document.getElementById(`bp-row-${i}`).classList.toggle('selected-row', i === idx);
+      }
+      document.getElementById('bp-detail-text').textContent = blueprintDetails[idx];
+    }
+
+    // Initialize App
+    window.addEventListener('DOMContentLoaded', () => {
+      buildLiveCanvasBars();
+      buildTOC();
+      goToSlide(0);
+      scaleStage();
+    });
+  </script>
+</body>
+</html>
